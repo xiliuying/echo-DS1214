@@ -10,6 +10,7 @@
 - SGLang 上游当前固定调研点：[a9f821e](https://github.com/sgl-project/sglang/tree/a9f821e2f5ccacf3675aca1befdada47223c60eb)。此版本已有 V4.1 模型代码和 V4 host-pool 组件，可作为调查基础，但不等于 ECHO 的动态稀疏 KV 缓存策略已经移植。
 - ds1214 配置固定点：[1589eba](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/1589ebaad349c28fa53ee02584ff0b48c1728522)。
 - 截至本次调查，GitHub 仓库搜索没有返回公开的 ds1214/ECHO 适配项目。检索范围和限制见[架构与上游调研](docs/架构与上游调研.md)，这不排除未公开或未索引的代码。
+- 当前地址规划原型已推送到 GitHub 功能分支 [`feat/v41-cache-address-plan`](https://github.com/xiliuying/echo-DS1214/tree/feat/v41-cache-address-plan)，检查点标签为 `checkpoint-v41-cache-address-plan-2026-12-16`。远端 `main` 暂未合并该分支。
 
 详细调研见[架构与上游调研](docs/架构与上游调研.md)，地址规划原型范围见[适配原型与运行时缺口](docs/适配原型与运行时缺口.md)，版本固定与回滚见[开发、版本和测试流程](docs/开发版本与测试流程.md)。
 
