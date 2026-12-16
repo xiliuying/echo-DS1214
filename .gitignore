@@ -1,0 +1,28 @@
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Model weights, downloaded datasets, and binary build outputs
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.so
+*.o
+build/
+dist/
+
+# Local experiment outputs and credentials
+.env
+.env.*
+*.token
+credentials*
+logs/
+results/
+artifacts/

@@ -1,2 +1,46 @@
-# echo-DS1214
-尝试修改echo的实现使其适配ds1214架构
+# ECHO 适配 DeepSeek-V4.1-Flash-1214
+
+这个仓库用于研究如何把 ECHO 的 KV Cache 主机内存卸载思路接到 DeepSeek-V4.1-Flash-1214（以下简称 ds1214）上。目标是先保证取回的缓存正确，再验证容量和速度，之后才考虑预取、CUDA Graph 等优化。
+
+## 当前进度
+
+截至 2026-12-16，已完成公开代码与 ds1214 配置的初步调研，并加入一个只读配置检查脚本和单元测试。**目前没有完成 ECHO 运行时适配，也没有在服务器上加载模型推理。**配置检查通过只表示读取到了预期字段，不代表 KV 已经成功卸载。
+
+- ECHO 上游当前固定基线：[bc1b75c](https://github.com/sjtu-zhao-lab/ECHO/tree/bc1b75c1000010d0ac6f032ebaac283255c050b1)。其 NSA 识别路径面向 V3/V3.2。
+- SGLang 上游当前固定调研点：[cce6c72](https://github.com/sgl-project/sglang/tree/cce6c72b7396f2fc7153000ae42ae41a3a8f653b)。此版本已有 V4.1 模型代码和 V4 host-pool 组件，可作为调查基础，但不等于 ECHO 的动态稀疏 KV 缓存策略已经移植。
+- ds1214 配置固定点：[1589eba](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/1589ebaad349c28fa53ee02584ff0b48c1728522)。
+
+详细调研见[架构与上游调研](docs/架构与上游调研.md)，版本固定与回滚见[开发、版本和测试流程](docs/开发版本与测试流程.md)。
+
+## 先运行轻量检查
+
+脚本只使用 Python 标准库，不加载权重，不访问服务器，也不修改模型配置。
+
+```powershell
+python scripts/inspect_ds1214_config.py tests/fixtures/ds1214-config.json
+python -m unittest discover -s tests -v
+```
+
+也可以对服务器上的模型配置只读检查。
+
+```bash
+python scripts/inspect_ds1214_config.py /data/gbw/models/DeepSeek-V4.1-Flash-1214/hf/config.json
+```
+
+## 当前不支持的承诺
+
+现在还不能称本项目“支持 ds1214 的 ECHO offload”。要达到这个结论，需要 V4.1 baseline 推理、host pool 写入与 Recall、强制 hit/miss 的缓存校验、输出对比，以及图执行和并发测试。正式的每一步和通过条件写在[开发、版本和测试流程](docs/开发版本与测试流程.md)。
+
+## 安全与数据约定
+
+- 服务器实验文件限定在 `/data/gbw`，模型目录按只读输入使用，不触碰其他数据目录。
+- 不在仓库提交模型权重、访问密码、token、完整服务器日志或未获许可的数据集。
+- 实验按 ECHO、SGLang、模型三个精确版本记录，使用独立分支和补丁，保留可回退的基线提交。
+
+## 参考来源
+
+- [ECHO 论文和作者代码](https://github.com/sjtu-zhao-lab/ECHO)
+- [SGLang DeepSeek V4.1 模型实现](https://github.com/sgl-project/sglang/blob/cce6c72b7396f2fc7153000ae42ae41a3a8f653b/python/sglang/srt/models/deepseek_v4.py)
+- [SGLang V4 KV pool](https://github.com/sgl-project/sglang/blob/cce6c72b7396f2fc7153000ae42ae41a3a8f653b/python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py)
+- [SGLang V4 host pool](https://github.com/sgl-project/sglang/blob/cce6c72b7396f2fc7153000ae42ae41a3a8f653b/python/sglang/srt/mem_cache/memory_pool_host.py)
+- [ds1214 官方模型配置](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/config.json)

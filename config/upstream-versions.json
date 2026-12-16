@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-16",
+  "model": {
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+    "config_path": "tests/fixtures/ds1214-config.json"
+  },
+  "echo": {
+    "repository": "sjtu-zhao-lab/ECHO",
+    "revision": "bc1b75c1000010d0ac6f032ebaac283255c050b1",
+    "reason": "Current public ECHO NSA model recognition and host pool baseline"
+  },
+  "sglang": {
+    "repository": "sgl-project/sglang",
+    "revision": "cce6c72b7396f2fc7153000ae42ae41a3a8f653b",
+    "reason": "Contains the inspected DeepSeek V4.1 model, KV pool, and host pool code"
+  },
+  "transformers": {
+    "repository": "huggingface/transformers",
+    "revision": "6e791ae90babe0982dc694c7763772427804178e",
+    "reason": "Reference implementation and config inspected during research"
+  },
+  "note": "These are research pins, not yet a tested compatible software stack. Do not infer runtime compatibility from the pins alone."
+}
