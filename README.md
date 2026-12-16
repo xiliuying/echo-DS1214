@@ -4,13 +4,14 @@
 
 ## 当前进度
 
-截至 2026-12-16，已完成公开代码与 ds1214 配置的初步调研，并加入一个只读配置检查脚本和单元测试。该脚本和 4 个单测也已在服务器隔离目录运行通过。**目前没有完成 ECHO 运行时适配，也没有在服务器上加载模型推理。**配置检查通过只表示读取到了预期字段，不代表 KV 已经成功卸载。
+截至 2026-12-16，已完成固定版本的公开代码调查，并加入只读配置检查和 CPU-only 的低比例缓存地址规划原型。原型覆盖 ds1214 比例 1/2 层的 KV 源层归属、请求内压缩位置到物理槽位换算，以及 miss 槽位清单。配置检查和适配原型的单测均已通过。**目前没有完成 ECHO 运行时适配，也没有在服务器上加载模型推理。**测试通过只说明这些纯 Python 规则符合当前固定源码中读到的映射方式，不代表主机内存卸载、attention Recall 或模型输出已经正确。
 
 - ECHO 上游当前固定基线：[bc1b75c](https://github.com/sjtu-zhao-lab/ECHO/tree/bc1b75c1000010d0ac6f032ebaac283255c050b1)。其 NSA 识别路径面向 V3/V3.2。
 - SGLang 上游当前固定调研点：[a9f821e](https://github.com/sgl-project/sglang/tree/a9f821e2f5ccacf3675aca1befdada47223c60eb)。此版本已有 V4.1 模型代码和 V4 host-pool 组件，可作为调查基础，但不等于 ECHO 的动态稀疏 KV 缓存策略已经移植。
 - ds1214 配置固定点：[1589eba](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/1589ebaad349c28fa53ee02584ff0b48c1728522)。
+- 截至本次调查，GitHub 仓库搜索没有返回公开的 ds1214/ECHO 适配项目。检索范围和限制见[架构与上游调研](docs/架构与上游调研.md)，这不排除未公开或未索引的代码。
 
-详细调研见[架构与上游调研](docs/架构与上游调研.md)，版本固定与回滚见[开发、版本和测试流程](docs/开发版本与测试流程.md)。
+详细调研见[架构与上游调研](docs/架构与上游调研.md)，地址规划原型范围见[适配原型与运行时缺口](docs/适配原型与运行时缺口.md)，版本固定与回滚见[开发、版本和测试流程](docs/开发版本与测试流程.md)。
 
 ## 先运行轻量检查
 
@@ -20,6 +21,8 @@
 python scripts/inspect_ds1214_config.py tests/fixtures/ds1214-config.json
 python -m unittest discover -s tests -v
 ```
+
+地址规划原型不依赖 PyTorch 或 CUDA，单测也不加载模型。它只产生 KV 归属和候选 miss 地址，不会拷贝缓存或执行推理。
 
 也可以对服务器上的模型配置只读检查。
 
@@ -43,4 +46,5 @@ python scripts/inspect_ds1214_config.py /data/gbw/models/DeepSeek-V4.1-Flash-121
 - [SGLang DeepSeek V4.1 模型实现](https://github.com/sgl-project/sglang/blob/a9f821e2f5ccacf3675aca1befdada47223c60eb/python/sglang/srt/models/deepseek_v4.py)
 - [SGLang V4 KV pool](https://github.com/sgl-project/sglang/blob/a9f821e2f5ccacf3675aca1befdada47223c60eb/python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py)
 - [SGLang V4 host pool](https://github.com/sgl-project/sglang/blob/a9f821e2f5ccacf3675aca1befdada47223c60eb/python/sglang/srt/mem_cache/memory_pool_host.py)
+- [V4.1 低比例索引与候选筛选](https://github.com/sgl-project/sglang/tree/a9f821e2f5ccacf3675aca1befdada47223c60eb/python/sglang/srt/layers/attention/dsv4/v41_indexer)
 - [ds1214 官方模型配置](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/config.json)

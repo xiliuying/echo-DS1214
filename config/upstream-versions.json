@@ -13,7 +13,9 @@
   "sglang": {
     "repository": "sgl-project/sglang",
     "revision": "a9f821e2f5ccacf3675aca1befdada47223c60eb",
-    "reason": "Contains the inspected DeepSeek V4.1 model, KV pool, and host pool code"
+    "reason": "Fixed inspected DeepSeek V4.1 model, KV pool, indexer, and host pool baseline",
+    "latest_observed_default_branch_head": "a24f64d7e9b676c21028c1872f27081e8d61d2e4",
+    "latest_head_checked_at": "2026-12-16"
   },
   "transformers": {
     "repository": "huggingface/transformers",
