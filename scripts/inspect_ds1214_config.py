@@ -42,6 +42,28 @@ def inspect_config(config: dict[str, Any]) -> dict[str, Any]:
 
     errors: list[str] = []
     warnings: list[str] = []
+    kv_source_ids = set(sources["kv_source_layer_ids"])
+    index_source_ids = set(sources["index_source_layer_ids"])
+    layer_map = []
+    for layer_id, ratio in enumerate(ratios):
+        if ratio == 0:
+            attention_family = "sliding_window"
+        elif ratio in (1, 2):
+            attention_family = "v41_low_ratio"
+        else:
+            attention_family = "compressed_attention"
+        layer_map.append(
+            {
+                "layer_id": layer_id,
+                "compress_ratio": ratio,
+                "attention_family_from_ratio": attention_family,
+                "kv_source_configured": layer_id in kv_source_ids,
+                "index_source_configured": layer_id in index_source_ids,
+                "nextn_prediction_layer_candidate": (
+                    isinstance(num_layers, int) and layer_id >= num_layers
+                ),
+            }
+        )
 
     if config.get("model_type") != "deepseek_v41":
         errors.append("顶层 model_type 不是 deepseek_v41")
@@ -93,6 +115,7 @@ def inspect_config(config: dict[str, Any]) -> dict[str, Any]:
         "index_source_layer_ids": sources["index_source_layer_ids"],
         "candidate_topk_blocks": text.get("candidate_topk_blocks"),
         "candidate_block_size": text.get("candidate_block_size"),
+        "layer_map": layer_map,
         "weight_quant_method": (config.get("quantization_config") or {}).get(
             "quant_method"
         ),
@@ -113,7 +136,26 @@ def main() -> int:
         return 2
 
     report = inspect_config(config)
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    cli_report = dict(report)
+    layer_map = cli_report.pop("layer_map")
+    cli_report["layer_role_summary"] = {
+        "configured_kv_source_layers": [
+            item["layer_id"] for item in layer_map if item["kv_source_configured"]
+        ],
+        "configured_index_source_layers": [
+            item["layer_id"] for item in layer_map if item["index_source_configured"]
+        ],
+        "nextn_prediction_layer_candidates": [
+            item["layer_id"]
+            for item in layer_map
+            if item["nextn_prediction_layer_candidate"]
+        ],
+    }
+    cli_report["interpretation_limit"] = (
+        "Layer roles are inferred from config fields only. They do not prove "
+        "that runtime cache storage or ECHO offload is compatible."
+    )
+    print(json.dumps(cli_report, ensure_ascii=False, indent=2))
     print("配置结构检查通过。此结果不代表 ECHO runtime 已适配。" if not report["errors"] else "配置结构检查未通过。")
     return 0 if not report["errors"] else 1
 

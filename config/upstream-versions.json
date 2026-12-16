@@ -12,7 +12,7 @@
   },
   "sglang": {
     "repository": "sgl-project/sglang",
-    "revision": "cce6c72b7396f2fc7153000ae42ae41a3a8f653b",
+    "revision": "a9f821e2f5ccacf3675aca1befdada47223c60eb",
     "reason": "Contains the inspected DeepSeek V4.1 model, KV pool, and host pool code"
   },
   "transformers": {

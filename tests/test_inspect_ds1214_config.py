@@ -23,6 +23,10 @@ class InspectDs1214ConfigTests(unittest.TestCase):
         self.assertEqual(report["compress_ratios_count"], 43)
         self.assertEqual(report["index_topk"], 512)
         self.assertEqual(report["kv_source_layer_ids"], [2, 8, 14, 20])
+        self.assertEqual(report["layer_map"][2]["compress_ratio"], 2)
+        self.assertTrue(report["layer_map"][2]["kv_source_configured"])
+        self.assertTrue(report["layer_map"][2]["index_source_configured"])
+        self.assertTrue(report["layer_map"][40]["nextn_prediction_layer_candidate"])
         self.assertFalse(report["errors"])
 
     def test_rejects_missing_nested_topk(self):
