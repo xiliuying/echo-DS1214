@@ -15,6 +15,7 @@
 | 版本台账与部署说明 | [`fb53439`](https://github.com/xiliuying/echo-DS1214/commit/fb534390888eb7812cd3f64001057fec338202d3) | `feat/v41-cache-address-plan` | 无 | 建立本目录的分阶段版本记录，说明本地/GitHub/服务器边界和服务器部署流程 | 无服务器操作；SSH 复核超时 |
 | 台账索引核对 | [`cf5bd15`](https://github.com/xiliuying/echo-DS1214/commit/cf5bd15e362eb711c7f272e5b3aa97bd78c62500) | `feat/v41-cache-address-plan` | 无 | 单独提交索引表，便于从阶段记录定位台账归档点 | 无服务器操作 |
 | 服务器源码预检部署 | [`c915b0f`](https://github.com/xiliuying/echo-DS1214/commit/c915b0fa831ae140b2e99b0f72e0cfb71acd2202) | `feat/v41-cache-address-plan` | 无 | 部署固定源码归档到独立目录；fixture 和实际模型配置预检通过，9 个单测通过 | 已部署到 `/data/gbw/echo_ds1214_adapt/source/echo-DS1214-c915b0f/`。没有 PyTorch/SGLang、模型推理或卸载测试 |
+| ds1214 Blackwell 无卸载短测基线 | [`9c6f87b`](https://github.com/xiliuying/echo-DS1214/commit/9c6f87b851ab5a8d560d86de8546f255d8fe6d2c) | `feat/v41-cache-address-plan` | `baseline-ds1214-sm120-fallback-2026-12-17` | 安装锁、Python 头文件路径、小型 Triton smoke、SM120 PyTorch/Triton indexer 回退、GSM8K 10 题结果。详见 [v7 阶段记录](v7-ds1214-sm120无卸载基线.md) | 对应服务脚本与回退 hook 已部署到 `/data/gbw/echo_ds1214_adapt/`。短测 10/10，当前服务已停止。原生 DeepGEMM 路径仍触发 `t.is_cuda()` |
 
 服务器部署步骤另见[v6 服务器源码预检部署记录](v6-服务器源码预检部署.md)。
 
@@ -35,6 +36,6 @@
 
 ## 服务器部署记录
 
-服务器现已在 `/data/gbw/echo_ds1214_adapt/source/echo-DS1214-c915b0f/` 放入固定提交的源码快照，归档保留在 `artifacts/source-archives/`。fixture 和服务器模型配置预检均通过，9 个单测通过。服务器 `source/` 下仍没有完整的 ECHO/SGLang runtime，系统也没有 PyTorch/SGLang。
+固定提交 `c915b0f` 的项目源码快照和 9 个预检单测记录仍保留在 `/data/gbw/echo_ds1214_adapt/source/` 与 `logs/`。此后已安装隔离的 SGLang/PyTorch 运行环境，并完成无卸载短测。当前权重仍只读复用，ECHO runtime 适配和 KVCache 卸载尚未开始。本次 SM120 回退基线的固定本机版本为 `9c6f87b851ab5a8d560d86de8546f255d8fe6d2c`，检查点标签为 `baseline-ds1214-sm120-fallback-2026-12-17`。
 
-服务器状态快照及测试过程记录在 `/data/gbw/echo_ds1214_adapt/logs/2026-12-17-state-review.log` 和 `2026-12-17-source-deploy-and-preflight.log`。准确部署边界和后续计划见[本地开发与服务器部署说明](本地开发与服务器部署说明.md)。
+环境准备、失败尝试、成功短测、GPU 采样、逐题 JSON、回退 hook 和服务停止记录都保存在 `/data/gbw/echo_ds1214_adapt/`。服务器当前目录用途见[服务器 GBW 工作区说明](服务器GBW工作区说明.md)，过程和下一步见[本地开发与服务器部署说明](本地开发与服务器部署说明.md)。
