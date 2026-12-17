@@ -16,12 +16,15 @@
 | 台账索引核对 | [`cf5bd15`](https://github.com/xiliuying/echo-DS1214/commit/cf5bd15e362eb711c7f272e5b3aa97bd78c62500) | `feat/v41-cache-address-plan` | 无 | 单独提交索引表，便于从阶段记录定位台账归档点 | 无服务器操作 |
 | 服务器源码预检部署 | [`c915b0f`](https://github.com/xiliuying/echo-DS1214/commit/c915b0fa831ae140b2e99b0f72e0cfb71acd2202) | `feat/v41-cache-address-plan` | 无 | 部署固定源码归档到独立目录；fixture 和实际模型配置预检通过，9 个单测通过 | 已部署到 `/data/gbw/echo_ds1214_adapt/source/echo-DS1214-c915b0f/`。没有 PyTorch/SGLang、模型推理或卸载测试 |
 | ds1214 Blackwell 无卸载短测基线 | [`9c6f87b`](https://github.com/xiliuying/echo-DS1214/commit/9c6f87b851ab5a8d560d86de8546f255d8fe6d2c) | `feat/v41-cache-address-plan` | `baseline-ds1214-sm120-fallback-2026-12-17` | 安装锁、Python 头文件路径、小型 Triton smoke、SM120 PyTorch/Triton indexer 回退、GSM8K 10 题结果。详见 [v7 阶段记录](v7-ds1214-sm120无卸载基线.md) | 对应服务脚本与回退 hook 已部署到 `/data/gbw/echo_ds1214_adapt/`。短测 10/10，当前服务已停止。原生 DeepGEMM 路径仍触发 `t.is_cuda()` |
+| RULER 长输入基线 | [`bb192cc`](https://github.com/xiliuying/echo-DS1214/commit/bb192ccd5d1b4160122081ddcf18eab05e572170) | `test/ruler-long-context` | `baseline-ds1214-ruler-sm120-2026-12-17` | [v8 记录](v8-RULER长上下文基线.md)包括官方出题、限时启动、流式测量和结果核验 | 4K、16K、32K 各四题，首轮与同题复测各 12/12。已停服 |
 
 服务器部署步骤另见[v6 服务器源码预检部署记录](v6-服务器源码预检部署.md)。
 
 以上链接固定到 commit，适合作为复现和审阅入口。本文件自身的提交会追加在上述最新阶段之后，不会改写这些历史记录。
 
 ## 当前 Git 状态
+
+RULER 实验从 `feat/v41-cache-address-plan` 的 [2300508](https://github.com/xiliuying/echo-DS1214/commit/2300508d8f0da6dc48296fbd27ccd8dd8ba11ba0) 分出 [test/ruler-long-context](https://github.com/xiliuying/echo-DS1214/tree/test/ruler-long-context)。代码和标签固定在 bb192cc，分支后续提交包含文档和结果。下面记录早期功能分支的发布历史。
 
 台账归档提交 `fb53439` 和随后单独整理索引的提交 `cf5bd15` 均已推送到 GitHub 的 `feat/v41-cache-address-plan`。功能分支包含初始仓库、配置预检、架构调研和地址规划原型。GitHub `main` 仍指向初始提交 `9ab0a62`，这些改动尚未合并。当前分支头可以从[GitHub 功能分支页面](https://github.com/xiliuying/echo-DS1214/tree/feat/v41-cache-address-plan)查看。本机另有 `main` 分支指向 `014402f`，比远端 `main` 多两个提交。
 
@@ -37,6 +40,8 @@
 6. 只有明确决定发布时才合并到 `main`。服务器部署是独立步骤，不随 GitHub push 自动发生。
 
 ## 服务器部署记录
+
+最新的 [RULER 实验](v8-RULER长上下文基线.md) 在 v7 隔离环境增量部署了四个独立脚本，服务器留下两轮原始结果和校验文件。下面是早期实验的部署记录。
 
 固定提交 `c915b0f` 的项目源码快照和 9 个预检单测记录仍保留在 `/data/gbw/echo_ds1214_adapt/source/` 与 `logs/`。此后已安装隔离的 SGLang/PyTorch 运行环境，并完成无卸载短测。当前权重仍只读复用，ECHO runtime 适配和 KVCache 卸载尚未开始。本次 SM120 回退基线的固定本机版本为 `9c6f87b851ab5a8d560d86de8546f255d8fe6d2c`，检查点标签为 `baseline-ds1214-sm120-fallback-2026-12-17`。
 

@@ -4,6 +4,10 @@
 
 ## 当前进度
 
+**新增长输入基线**。在同一套 SM120 索引回退配置上，NVIDIA RULER 的 `niah_multikey_2` 子任务按 4K、16K 和 32K 三档各测 4 题。首轮和原题复测均为 12/12，最长实际输入 32,616 token，全长缓存池峰值占用从 4,096 增至 32,768 个槽位。未启用卸载。仅代表这 12 道长输入短回答样本。
+
+[基线总览](docs/ds1214基线测试方案.md) · [RULER 两轮结果与首次额外开销](docs/实验结果/RULER/niah_multikey_2/2026-12-17-ctx40960-tp8-sm120-torch.md) · [SM120 与运行环境答疑](docs/SM120与运行环境答疑.md) · [v8 版本与复现](docs/版本记录/v8-RULER长上下文基线.md)
+
 截至 2026-12-17，已完成固定版本的公开代码调查，并加入只读配置检查和 CPU-only 的低比例缓存地址规划原型。原型覆盖 ds1214 比例 1/2 层的 KV 源层归属、请求内压缩位置到物理槽位换算，以及 miss 槽位清单。9 个单测已在本机和服务器上通过，服务器对现有 ds1214 配置的预检也通过。ds1214 的 SGLang/PyTorch 环境和 GSM8K 短测已完成，**SM120 PyTorch/Triton indexer 回退模式下，GSM8K 前 10 题为 10/10，平均请求延迟 5.94 秒，每卡峰值显存 68,621 MiB。**未修改 SGLang 的 DeepGEMM 索引器在服务预热时触发 `t.is_cuda()` 断言，具体传入张量仍待定位，因此当前结果不是原生未修改 SGLang 的性能成绩。ECHO 运行时适配尚未开始，这组短测没有启用 ECHO 或 KVCache 卸载。上述工作均不代表 ECHO 的主机内存卸载、SSD 卸载或 attention Recall 已正确。
 
 - ECHO 上游当前固定基线：[bc1b75c](https://github.com/sjtu-zhao-lab/ECHO/tree/bc1b75c1000010d0ac6f032ebaac283255c050b1)。其 NSA 识别路径面向 V3/V3.2。

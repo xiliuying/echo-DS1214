@@ -11,6 +11,10 @@
 | `/data/gbw/envs/ds1214-sglang-a9f821e-baseline-20261217/` | 隔离的 Python/SGLang/PyTorch 运行环境 |
 | `/data/gbw/cache/deepseek-v4.1-flash-1214/` | Triton、CUDA、Torch、FlashInfer 等模型运行与编译缓存 |
 | `/data/gbw/datasets/gsm8k/` | GSM8K 数据集 |
+| `/data/gbw/datasets/ruler/db43f92/` | 固定版本 RULER 源码、出题依赖及 ds1214-s42 三档原题 |
+| `/data/gbw/echo_ds1214_adapt/scripts/ruler/` | 出题、限时启动、流式测量和原始数据核验 |
+| `/data/gbw/echo_ds1214_adapt/logs/baseline/ruler/niah_multikey_2/` | 数据生成与启动记录 |
+| `/data/gbw/echo_ds1214_adapt/results/baseline/ruler/niah_multikey_2/ctx40960-tp8-sm120-torch/` | 每次运行的服务日志、GPU 采样和逐题请求与回复 |
 | `/data/gbw/echo_ds1214_adapt/source/` | 固定提交的上游/项目源码快照 |
 | `/data/gbw/echo_ds1214_adapt/scripts/` | 配置预检、SGLang 启动和 GSM8K 评测脚本 |
 | `/data/gbw/echo_ds1214_adapt/compat/sm120_torch_indexer/` | 显式 opt-in 的 SM120 indexer 回退钩子 |
@@ -20,7 +24,9 @@
 | `/data/gbw/echo_ds1214_adapt/results/baseline/` | 原始模型基线结果 |
 | `/data/gbw/echo_ds1214_adapt/artifacts/` | 固定源码归档和启动配置历史副本 |
 
-## 当前实验状态
+## 长输入与短输入实验
+
+长输入的配置、版本和复现步骤见 [v8 RULER](v8-RULER长上下文基线.md)。下面保留 v7 短输入实验的状态。
 
 - 对应本机版本为提交 `9c6f87b851ab5a8d560d86de8546f255d8fe6d2c`，GitHub 检查点标签为 `baseline-ds1214-sm120-fallback-2026-12-17`。代码与版本说明已发布到 `feat/v41-cache-address-plan`。
 - SGLang `1.0.0`、PyTorch `2.14.1+cu130`、Triton `3.8.0`、sgl-deep-gemm `0.2.9` 的隔离环境已准备好。
