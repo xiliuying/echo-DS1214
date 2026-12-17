@@ -22,6 +22,7 @@
 
 ## 当前实验状态
 
+- 对应本机版本为提交 `9c6f87b851ab5a8d560d86de8546f255d8fe6d2c`，GitHub 检查点标签为 `baseline-ds1214-sm120-fallback-2026-12-17`。代码与版本说明已发布到 `feat/v41-cache-address-plan`，当前远端头为 `b110ad678094af9ac0914f4d8a9bd327dc259f2d`。
 - SGLang `1.0.0`、PyTorch `2.14.1+cu130`、Triton `3.8.0`、sgl-deep-gemm `0.2.9` 的隔离环境已准备好。
 - GSM8K 前 10 题短测在 8 张 RTX PRO 6000 Blackwell（SM120）上完成，回退路径下精确匹配 10/10，平均请求延迟 5.9371 秒，每卡观测到的显存峰值 68,621 MiB。
 - 未修改的 SGLang DeepGEMM indexer 启动预热报 `t.is_cuda()` 断言。原始失败日志和具体调用栈已保留。

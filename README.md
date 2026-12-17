@@ -12,6 +12,7 @@
 - 截至本次调查，GitHub 仓库搜索没有返回公开的 ds1214/ECHO 适配项目。检索范围和限制见[架构与上游调研](docs/架构与上游调研.md)，这不排除未公开或未索引的代码。
 - 当前地址规划原型已推送到 GitHub 功能分支 [`feat/v41-cache-address-plan`](https://github.com/xiliuying/echo-DS1214/tree/feat/v41-cache-address-plan)，检查点标签为 `checkpoint-v41-cache-address-plan-2026-12-16`。远端 `main` 暂未合并该分支。
 - 固定提交 `c915b0f` 的源码快照已部署到服务器 `/data/gbw/echo_ds1214_adapt/source/echo-DS1214-c915b0f/`，归档和 SHA-256、服务器测试结果记在[版本记录](docs/版本记录/README.md)。这只是原型源码部署和 CPU 单测，不是模型运行时部署。
+- 无卸载短测代码和结果固定在提交 [`9c6f87b`](https://github.com/xiliuying/echo-DS1214/commit/9c6f87b851ab5a8d560d86de8546f255d8fe6d2c)，检查点标签为 [`baseline-ds1214-sm120-fallback-2026-12-17`](https://github.com/xiliuying/echo-DS1214/tree/baseline-ds1214-sm120-fallback-2026-12-17)。该版本已发布到 `feat/v41-cache-address-plan`，后续版本台账提交为 [`b110ad6`](https://github.com/xiliuying/echo-DS1214/commit/b110ad678094af9ac0914f4d8a9bd327dc259f2d)。
 
 服务器源码快照和早期预检记录分别保存在 `/data/gbw/echo_ds1214_adapt/` 的 `source/`、`artifacts/` 与 `logs/` 中。当前隔离运行环境为 SGLang 1.0.0、PyTorch 2.14.1+cu130、Triton 3.8.0 和 sgl-deep-gemm 0.2.9，依赖冻结清单已纳入仓库的 `configs/ds1214-sglang-a9f821e-baseline-20261217.lock.txt`。GPU 早期被其他任务占满时我们没有加载模型，资源释放后完成了 SM120 回退模式下的 10 题无卸载短测。原始 DeepGEMM 启动错误和回退方式见[基线测试方案](docs/ds1214基线测试方案.md)及[实验结果报告](docs/实验结果/2026-12-17-ds1214-sm120-baseline.md)。
 
