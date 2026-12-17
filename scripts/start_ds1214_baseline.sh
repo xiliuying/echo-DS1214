@@ -15,6 +15,7 @@ export TORCHINDUCTOR_CACHE_DIR="${GBW_ROOT}/cache/deepseek-v4.1-flash-1214/induc
 export FLASHINFER_WORKSPACE_DIR="${GBW_ROOT}/cache/deepseek-v4.1-flash-1214/flashinfer"
 export TMPDIR="${GBW_ROOT}/tmp/deepseek-v4.1-flash-1214"
 export CUDA_HOME="${CUDA_HOME:-/usr/local/cuda-13.2}"
+export PATH="${VENV_PATH}/bin:${CUDA_HOME}/bin:${PATH}"
 
 exec "${VENV_PATH}/bin/python" -m sglang.launch_server \
   --model-path "${MODEL_PATH}" \

@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-截至 2026-12-17，已完成固定版本的公开代码调查，并加入只读配置检查和 CPU-only 的低比例缓存地址规划原型。原型覆盖 ds1214 比例 1/2 层的 KV 源层归属、请求内压缩位置到物理槽位换算，以及 miss 槽位清单。9 个单测已在本机和服务器上通过，服务器对现有 ds1214 配置的预检也通过。ds1214 无卸载基线所需的 SGLang/PyTorch 环境、GSM8K 数据和短测脚本也已准备好，CUDA 小算子及模型配置解析通过。**由于检查时 8 张 GPU 都被既有 vLLM 任务占用，暂未加载模型，基线准确率和推理速度尚未测出。ECHO 运行时适配也尚未完成。**这些纯 Python 和 CUDA 小算子测试不代表主机内存卸载、attention Recall 或模型输出已经正确。
+截至 2026-12-17，已完成固定版本的公开代码调查，并加入只读配置检查和 CPU-only 的低比例缓存地址规划原型。原型覆盖 ds1214 比例 1/2 层的 KV 源层归属、请求内压缩位置到物理槽位换算，以及 miss 槽位清单。9 个单测已在本机和服务器上通过，服务器对现有 ds1214 配置的预检也通过。ds1214 无卸载基线所需的 SGLang/PyTorch 环境、GSM8K 数据和短测脚本已准备好，CUDA 小算子及模型配置解析通过。SGLang 启动已读取模型权重并进入 FP4 postprocess，但因专家切分和缺少 venv `bin` 在 PATH 中而先后失败，**服务尚未就绪，GSM8K 请求尚未发送，准确率和推理速度尚未测出。ECHO 运行时适配也尚未完成。**这些预检不代表 ECHO 的主机内存卸载、attention Recall 或模型输出已经正确。
 
 - ECHO 上游当前固定基线：[bc1b75c](https://github.com/sjtu-zhao-lab/ECHO/tree/bc1b75c1000010d0ac6f032ebaac283255c050b1)。其 NSA 识别路径面向 V3/V3.2。
 - SGLang 上游当前固定调研点：[a9f821e](https://github.com/sgl-project/sglang/tree/a9f821e2f5ccacf3675aca1befdada47223c60eb)。此版本已有 V4.1 模型代码和 V4 host-pool 组件，可作为调查基础，但不等于 ECHO 的动态稀疏 KV 缓存策略已经移植。
