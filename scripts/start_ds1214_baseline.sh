@@ -17,6 +17,22 @@ export TMPDIR="${GBW_ROOT}/tmp/deepseek-v4.1-flash-1214"
 export CUDA_HOME="${CUDA_HOME:-/usr/local/cuda-13.2}"
 export PATH="${VENV_PATH}/bin:${CUDA_HOME}/bin:${PATH}"
 
+# The server's system Python is intentionally left untouched. Triton needs
+# CPython development headers during JIT compilation, so an Ubuntu .deb is
+# extracted under /data/gbw and exposed through compiler include paths.
+PYTHON_DEV_INCLUDE_ROOT="${PYTHON_DEV_INCLUDE_ROOT:-${GBW_ROOT}/echo_ds1214_adapt/vendor/python312-dev/3.12.3-1ubuntu0.18/rootfs/usr/include}"
+if [[ ! -f "${PYTHON_DEV_INCLUDE_ROOT}/python3.12/Python.h" || \
+      ! -f "${PYTHON_DEV_INCLUDE_ROOT}/x86_64-linux-gnu/python3.12/pyconfig.h" ]]; then
+  echo "Python 3.12 development headers not found under ${PYTHON_DEV_INCLUDE_ROOT}" >&2
+  exit 1
+fi
+export CPATH="${PYTHON_DEV_INCLUDE_ROOT}:${PYTHON_DEV_INCLUDE_ROOT}/python3.12:${PYTHON_DEV_INCLUDE_ROOT}/x86_64-linux-gnu/python3.12${CPATH:+:${CPATH}}"
+
+mkdir -p \
+  "${XDG_CACHE_HOME}" "${HF_HOME}" "${TORCH_HOME}" "${TRITON_CACHE_DIR}" \
+  "${CUDA_CACHE_PATH}" "${TORCHINDUCTOR_CACHE_DIR}" \
+  "${FLASHINFER_WORKSPACE_DIR}" "${TMPDIR}"
+
 exec "${VENV_PATH}/bin/python" -m sglang.launch_server \
   --model-path "${MODEL_PATH}" \
   --served-model-name DeepSeek-V4.1-Flash-1214 \

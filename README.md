@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-截至 2026-12-17，已完成固定版本的公开代码调查，并加入只读配置检查和 CPU-only 的低比例缓存地址规划原型。原型覆盖 ds1214 比例 1/2 层的 KV 源层归属、请求内压缩位置到物理槽位换算，以及 miss 槽位清单。9 个单测已在本机和服务器上通过，服务器对现有 ds1214 配置的预检也通过。ds1214 无卸载基线所需的 SGLang/PyTorch 环境、GSM8K 数据和短测脚本已准备好，CUDA 小算子及模型配置解析通过。SGLang 启动已读取模型权重并进入 FP4 postprocess，但因专家切分和缺少 venv `bin` 在 PATH 中而先后失败，**服务尚未就绪，GSM8K 请求尚未发送，准确率和推理速度尚未测出。ECHO 运行时适配也尚未完成。**这些预检不代表 ECHO 的主机内存卸载、attention Recall 或模型输出已经正确。
+截至 2026-12-17，已完成固定版本的公开代码调查，并加入只读配置检查和 CPU-only 的低比例缓存地址规划原型。原型覆盖 ds1214 比例 1/2 层的 KV 源层归属、请求内压缩位置到物理槽位换算，以及 miss 槽位清单。9 个单测已在本机和服务器上通过，服务器对现有 ds1214 配置的预检也通过。ds1214 的 SGLang/PyTorch 环境和 GSM8K 短测已完成，**SM120 PyTorch/Triton indexer 回退模式下，GSM8K 前 10 题为 10/10，平均请求延迟 5.94 秒，每卡峰值显存 68,621 MiB。**未修改 SGLang 的 DeepGEMM 索引器在服务预热时触发 `t.is_cuda()` 断言，具体传入张量仍待定位，因此当前结果不是原生未修改 SGLang 的性能成绩。ECHO 运行时适配尚未开始，这组短测没有启用 ECHO 或 KVCache 卸载。上述工作均不代表 ECHO 的主机内存卸载、SSD 卸载或 attention Recall 已正确。
 
 - ECHO 上游当前固定基线：[bc1b75c](https://github.com/sjtu-zhao-lab/ECHO/tree/bc1b75c1000010d0ac6f032ebaac283255c050b1)。其 NSA 识别路径面向 V3/V3.2。
 - SGLang 上游当前固定调研点：[a9f821e](https://github.com/sgl-project/sglang/tree/a9f821e2f5ccacf3675aca1befdada47223c60eb)。此版本已有 V4.1 模型代码和 V4 host-pool 组件，可作为调查基础，但不等于 ECHO 的动态稀疏 KV 缓存策略已经移植。
@@ -13,11 +13,11 @@
 - 当前地址规划原型已推送到 GitHub 功能分支 [`feat/v41-cache-address-plan`](https://github.com/xiliuying/echo-DS1214/tree/feat/v41-cache-address-plan)，检查点标签为 `checkpoint-v41-cache-address-plan-2026-12-16`。远端 `main` 暂未合并该分支。
 - 固定提交 `c915b0f` 的源码快照已部署到服务器 `/data/gbw/echo_ds1214_adapt/source/echo-DS1214-c915b0f/`，归档和 SHA-256、服务器测试结果记在[版本记录](docs/版本记录/README.md)。这只是原型源码部署和 CPU 单测，不是模型运行时部署。
 
-服务器源码快照和早期预检记录分别保存在 `/data/gbw/echo_ds1214_adapt/` 的 `source/`、`artifacts/` 与 `logs/` 中。当前隔离运行环境为 SGLang 1.0.0 + PyTorch 2.14.1+cu130，依赖冻结清单在 `configs/ds1214-sglang-a9f821e-baseline-20261217.lock.txt`。安装及 CUDA/模型配置预检通过。因为预检时已有 vLLM 服务占用全部 8 张 GPU，没有加载权重或运行 GSM8K；最新环境日志和阻塞说明见[基线测试方案](docs/ds1214基线测试方案.md)。
+服务器源码快照和早期预检记录分别保存在 `/data/gbw/echo_ds1214_adapt/` 的 `source/`、`artifacts/` 与 `logs/` 中。当前隔离运行环境为 SGLang 1.0.0、PyTorch 2.14.1+cu130、Triton 3.8.0 和 sgl-deep-gemm 0.2.9，依赖冻结清单已纳入仓库的 `configs/ds1214-sglang-a9f821e-baseline-20261217.lock.txt`。GPU 早期被其他任务占满时我们没有加载模型，资源释放后完成了 SM120 回退模式下的 10 题无卸载短测。原始 DeepGEMM 启动错误和回退方式见[基线测试方案](docs/ds1214基线测试方案.md)及[实验结果报告](docs/实验结果/2026-12-17-ds1214-sm120-baseline.md)。
 
 详细调研见[架构与上游调研](docs/架构与上游调研.md)，地址规划原型范围见[适配原型与运行时缺口](docs/适配原型与运行时缺口.md)，版本固定与回滚见[开发、版本和测试流程](docs/开发版本与测试流程.md)。
 
-本轮 ds1214 无卸载运行环境、GSM8K 短测方案和当前阻塞情况见[基线测试方案](docs/ds1214基线测试方案.md)。
+本轮 ds1214 无卸载运行环境、SM120 回退说明和 GSM8K 短测结果见[基线测试方案](docs/ds1214基线测试方案.md)与[实验结果报告](docs/实验结果/2026-12-17-ds1214-sm120-baseline.md)。
 
 各阶段做了什么、对应哪个本地/GitHub 提交与检查点标签，集中记录在[版本记录目录](docs/版本记录/README.md)。本地开发如何同步到服务器，以及服务器最后一次确认的状态，见[本地开发与服务器部署说明](docs/版本记录/本地开发与服务器部署说明.md)。
 
