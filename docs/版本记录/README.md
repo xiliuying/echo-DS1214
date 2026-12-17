@@ -1,0 +1,35 @@
+# 版本记录与实验边界
+
+本目录统一记录本项目每个开发阶段做了什么、对应的 GitHub 分支/提交/标签，以及该阶段在本机、GitHub 和服务器上的状态。源代码和测试仍放在仓库正常目录中，Git commit 保存每个版本的完整文件快照。本目录不复制代码副本，避免出现“记录里的版本”和真正代码不一致。
+
+## 版本总览
+
+| 阶段 | 提交 | GitHub 分支 | 标签 | 主要内容 | 服务器状态 |
+|---|---|---|---|---|---|
+| 仓库起点 | [`9ab0a62`](https://github.com/xiliuying/echo-DS1214/commit/9ab0a6246e205a969ce6d1389e13236d093f0492) | `main` | `baseline-initial-2026-12-16` | 只有初始 README | 无服务器部署 |
+| 配置预检与初步调研 | [`7b2a69d`](https://github.com/xiliuying/echo-DS1214/commit/7b2a69d6bbf88661982e390ef1b3886b5bdf00e6) | `feat/v41-cache-address-plan` 的祖先提交 | `checkpoint-config-preflight-2026-12-16` | 中文调研、上游版本 pin、配置检查器、fixture、4 个单测 | 曾把轻量检查文件放到 `/data/gbw/echo_ds1214_adapt` 并测试；未部署 SGLang/ECHO 源码或运行环境 |
+| 架构调研补充 | [`014402f`](https://github.com/xiliuying/echo-DS1214/commit/014402f65def00ed03f8b7f38548dc86e3cc3619) | `feat/v41-cache-address-plan` 的祖先提交，本机 `main` 也指向此提交 | 无 | 补充 V3/V3.2 空间估算、V4.1 缓存布局和版本流程 | 无服务器操作 |
+| 地址规划原型 | [`0527ea8`](https://github.com/xiliuying/echo-DS1214/commit/0527ea8446a3ae3e197d45f5eacc9eaef465d1eb) | `feat/v41-cache-address-plan` | `checkpoint-v41-cache-address-plan-2026-12-16` | 低比例 KV owner、稀疏位置至物理槽位映射、miss 规划；增加 5 个测试 | 只在本机；没有同步到服务器 |
+| 原型检查点记录 | [`21e78a7`](https://github.com/xiliuying/echo-DS1214/commit/21e78a7230b6c83a71869a2311850c025486c4f8) | `feat/v41-cache-address-plan` | 无 | 记录原型测试、版本状态和首次推送认证问题 | 无服务器操作 |
+| 首次发布分支 | [`17c23b9`](https://github.com/xiliuying/echo-DS1214/commit/17c23b9825e90448e2f53042009f97c0b3e05fca) | `feat/v41-cache-address-plan` | 分支携带上面的检查点标签 | 更新 README 和发布状态。设备码授权后推送分支及标签 | 无服务器操作 |
+
+以上链接固定到 commit，适合作为复现和审阅入口。本文件自身的提交会追加在上述最新阶段之后，不会改写这些历史记录。
+
+## 当前 Git 状态
+
+最近一次成功核对时，本机分支 `feat/v41-cache-address-plan` 与 GitHub 同名分支都指向 `17c23b9`，工作区干净。GitHub `main` 仍指向初始提交 `9ab0a62`，原型和调研没有合并进 `main`。本机另有 `main` 分支指向 `014402f`，比远端 `main` 多两个提交；功能分支包含这些提交作为祖先，所以代码已经能从功能分支完整检出。
+
+后续每次修改按以下方式记录：
+
+1. 先确认所在功能分支和工作区状态。
+2. 一个清晰的小改动做成一个提交，提交信息说明改动目的。
+3. 通过测试后创建或更新有意义的检查点标签。
+4. 在本目录新增一份阶段记录，写清提交 SHA、基线 SHA、改动文件、测试命令/结果和部署范围。
+5. 将提交推到对应 GitHub 分支，再核对远端 SHA。
+6. 只有明确决定发布时才合并到 `main`。服务器部署是独立步骤，不随 GitHub push 自动发生。
+
+## 服务器部署记录
+
+截至现有服务器操作日志，服务器端只完成过配置预检文件的隔离部署和轻量测试。路径在 `/data/gbw/echo_ds1214_adapt`。服务器 `source/` 当时为空，GitHub HTTPS clone 曾超时。那里没有这次本地适配原型，也没有完整的 ECHO/SGLang 运行环境。
+
+本次（2026-12-17）SSH 只读复核超时，无法确认该目录从日志记录后是否有新变化。准确状态和下一次部署步骤见[本地开发与服务器部署说明](本地开发与服务器部署说明.md)。
