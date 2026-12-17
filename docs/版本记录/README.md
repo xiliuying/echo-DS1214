@@ -25,7 +25,7 @@
 
 台账归档提交 `fb53439` 和随后单独整理索引的提交 `cf5bd15` 均已推送到 GitHub 的 `feat/v41-cache-address-plan`。功能分支包含初始仓库、配置预检、架构调研和地址规划原型。GitHub `main` 仍指向初始提交 `9ab0a62`，这些改动尚未合并。当前分支头可以从[GitHub 功能分支页面](https://github.com/xiliuying/echo-DS1214/tree/feat/v41-cache-address-plan)查看。本机另有 `main` 分支指向 `014402f`，比远端 `main` 多两个提交。
 
-截至 2026-12-17，SM120 无卸载基线提交 `9c6f87b851ab5a8d560d86de8546f255d8fe6d2c` 与标签 `baseline-ds1214-sm120-fallback-2026-12-17` 已发布到 GitHub。功能分支当前头为 `b110ad678094af9ac0914f4d8a9bd327dc259f2d`，与本机一致。Git Smart HTTP push 连续被网络重置后，使用 GitHub Git Data API 上传了相同 blob/tree/commit 对象并核对了提交 SHA，没有改写提交历史。远端 `main` 仍未合并这些研究改动。
+截至 2026-12-17，SM120 无卸载基线提交 `9c6f87b851ab5a8d560d86de8546f255d8fe6d2c` 与标签 `baseline-ds1214-sm120-fallback-2026-12-17` 已发布到 GitHub。版本台账提交 `b110ad6` 后追加发布说明提交 `7f0f7f02b7f443cb7de6d6ee79b99c9a8377c230`，该提交已核对并发布到功能分支。Git Smart HTTP push 连续被网络重置后，使用 GitHub Git Data API 上传了相同 blob/tree/commit 对象并核对了提交 SHA，没有改写提交历史。远端 `main` 仍未合并这些研究改动。
 
 后续每次修改按以下方式记录：
 
