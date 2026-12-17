@@ -12,12 +12,13 @@
 | 地址规划原型 | [`0527ea8`](https://github.com/xiliuying/echo-DS1214/commit/0527ea8446a3ae3e197d45f5eacc9eaef465d1eb) | `feat/v41-cache-address-plan` | `checkpoint-v41-cache-address-plan-2026-12-16` | 低比例 KV owner、稀疏位置至物理槽位映射、miss 规划；增加 5 个测试 | 只在本机；没有同步到服务器 |
 | 原型检查点记录 | [`21e78a7`](https://github.com/xiliuying/echo-DS1214/commit/21e78a7230b6c83a71869a2311850c025486c4f8) | `feat/v41-cache-address-plan` | 无 | 记录原型测试、版本状态和首次推送认证问题 | 无服务器操作 |
 | 首次发布分支 | [`17c23b9`](https://github.com/xiliuying/echo-DS1214/commit/17c23b9825e90448e2f53042009f97c0b3e05fca) | `feat/v41-cache-address-plan` | 分支携带上面的检查点标签 | 更新 README 和发布状态。设备码授权后推送分支及标签 | 无服务器操作 |
+| 版本台账与部署说明 | [`fb53439`](https://github.com/xiliuying/echo-DS1214/commit/fb534390888eb7812cd3f64001057fec338202d3) | `feat/v41-cache-address-plan` | 无 | 建立本目录的分阶段版本记录，说明本地/GitHub/服务器边界和服务器部署流程 | 无服务器操作；SSH 复核超时 |
 
 以上链接固定到 commit，适合作为复现和审阅入口。本文件自身的提交会追加在上述最新阶段之后，不会改写这些历史记录。
 
 ## 当前 Git 状态
 
-最近一次成功核对时，本机分支 `feat/v41-cache-address-plan` 与 GitHub 同名分支都指向 `17c23b9`，工作区干净。GitHub `main` 仍指向初始提交 `9ab0a62`，原型和调研没有合并进 `main`。本机另有 `main` 分支指向 `014402f`，比远端 `main` 多两个提交；功能分支包含这些提交作为祖先，所以代码已经能从功能分支完整检出。
+最近一次成功核对时，本机分支 `feat/v41-cache-address-plan` 与 GitHub 同名分支都指向 `fb53439`，工作区干净。GitHub `main` 仍指向初始提交 `9ab0a62`，原型和调研没有合并进 `main`。本机另有 `main` 分支指向 `014402f`，比远端 `main` 多两个提交；功能分支包含这些提交作为祖先，所以代码已经能从功能分支完整检出。
 
 后续每次修改按以下方式记录：
 
