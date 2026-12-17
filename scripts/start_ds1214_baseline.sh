@@ -22,6 +22,7 @@ exec "${VENV_PATH}/bin/python" -m sglang.launch_server \
   --host 127.0.0.1 \
   --port 30000 \
   --tp-size 8 \
+  --ep-size 8 \
   --context-length 8192 \
   --max-total-tokens 8192 \
   --max-running-requests 1 \
