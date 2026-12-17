@@ -14,6 +14,9 @@
 | 首次发布分支 | [`17c23b9`](https://github.com/xiliuying/echo-DS1214/commit/17c23b9825e90448e2f53042009f97c0b3e05fca) | `feat/v41-cache-address-plan` | 分支携带上面的检查点标签 | 更新 README 和发布状态。设备码授权后推送分支及标签 | 无服务器操作 |
 | 版本台账与部署说明 | [`fb53439`](https://github.com/xiliuying/echo-DS1214/commit/fb534390888eb7812cd3f64001057fec338202d3) | `feat/v41-cache-address-plan` | 无 | 建立本目录的分阶段版本记录，说明本地/GitHub/服务器边界和服务器部署流程 | 无服务器操作；SSH 复核超时 |
 | 台账索引核对 | [`cf5bd15`](https://github.com/xiliuying/echo-DS1214/commit/cf5bd15e362eb711c7f272e5b3aa97bd78c62500) | `feat/v41-cache-address-plan` | 无 | 单独提交索引表，便于从阶段记录定位台账归档点 | 无服务器操作 |
+| 服务器源码预检部署 | [`c915b0f`](https://github.com/xiliuying/echo-DS1214/commit/c915b0fa831ae140b2e99b0f72e0cfb71acd2202) | `feat/v41-cache-address-plan` | 无 | 部署固定源码归档到独立目录；fixture 和实际模型配置预检通过，9 个单测通过 | 已部署到 `/data/gbw/echo_ds1214_adapt/source/echo-DS1214-c915b0f/`。没有 PyTorch/SGLang、模型推理或卸载测试 |
+
+服务器部署步骤另见[v6 服务器源码预检部署记录](v6-服务器源码预检部署.md)。
 
 以上链接固定到 commit，适合作为复现和审阅入口。本文件自身的提交会追加在上述最新阶段之后，不会改写这些历史记录。
 
@@ -32,6 +35,6 @@
 
 ## 服务器部署记录
 
-截至现有服务器操作日志，服务器端只完成过配置预检文件的隔离部署和轻量测试。路径在 `/data/gbw/echo_ds1214_adapt`。服务器 `source/` 当时为空，GitHub HTTPS clone 曾超时。那里没有这次本地适配原型，也没有完整的 ECHO/SGLang 运行环境。
+服务器现已在 `/data/gbw/echo_ds1214_adapt/source/echo-DS1214-c915b0f/` 放入固定提交的源码快照，归档保留在 `artifacts/source-archives/`。fixture 和服务器模型配置预检均通过，9 个单测通过。服务器 `source/` 下仍没有完整的 ECHO/SGLang runtime，系统也没有 PyTorch/SGLang。
 
-本次（2026-12-17）SSH 只读复核超时，无法确认该目录从日志记录后是否有新变化。准确状态和下一次部署步骤见[本地开发与服务器部署说明](本地开发与服务器部署说明.md)。
+服务器状态快照及测试过程记录在 `/data/gbw/echo_ds1214_adapt/logs/2026-12-17-state-review.log` 和 `2026-12-17-source-deploy-and-preflight.log`。准确部署边界和后续计划见[本地开发与服务器部署说明](本地开发与服务器部署说明.md)。

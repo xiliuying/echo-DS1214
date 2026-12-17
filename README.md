@@ -4,13 +4,16 @@
 
 ## 当前进度
 
-截至 2026-12-16，已完成固定版本的公开代码调查，并加入只读配置检查和 CPU-only 的低比例缓存地址规划原型。原型覆盖 ds1214 比例 1/2 层的 KV 源层归属、请求内压缩位置到物理槽位换算，以及 miss 槽位清单。配置检查和适配原型的单测均已通过。**目前没有完成 ECHO 运行时适配，也没有在服务器上加载模型推理。**测试通过只说明这些纯 Python 规则符合当前固定源码中读到的映射方式，不代表主机内存卸载、attention Recall 或模型输出已经正确。
+截至 2026-12-17，已完成固定版本的公开代码调查，并加入只读配置检查和 CPU-only 的低比例缓存地址规划原型。原型覆盖 ds1214 比例 1/2 层的 KV 源层归属、请求内压缩位置到物理槽位换算，以及 miss 槽位清单。9 个单测已在本机和服务器上通过，服务器对现有 ds1214 配置的预检也通过。**目前没有完成 ECHO 运行时适配，也没有在服务器上加载模型推理。**这些纯 Python 测试不代表主机内存卸载、attention Recall 或模型输出已经正确。
 
 - ECHO 上游当前固定基线：[bc1b75c](https://github.com/sjtu-zhao-lab/ECHO/tree/bc1b75c1000010d0ac6f032ebaac283255c050b1)。其 NSA 识别路径面向 V3/V3.2。
 - SGLang 上游当前固定调研点：[a9f821e](https://github.com/sgl-project/sglang/tree/a9f821e2f5ccacf3675aca1befdada47223c60eb)。此版本已有 V4.1 模型代码和 V4 host-pool 组件，可作为调查基础，但不等于 ECHO 的动态稀疏 KV 缓存策略已经移植。
 - ds1214 配置固定点：[1589eba](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/1589ebaad349c28fa53ee02584ff0b48c1728522)。
 - 截至本次调查，GitHub 仓库搜索没有返回公开的 ds1214/ECHO 适配项目。检索范围和限制见[架构与上游调研](docs/架构与上游调研.md)，这不排除未公开或未索引的代码。
 - 当前地址规划原型已推送到 GitHub 功能分支 [`feat/v41-cache-address-plan`](https://github.com/xiliuying/echo-DS1214/tree/feat/v41-cache-address-plan)，检查点标签为 `checkpoint-v41-cache-address-plan-2026-12-16`。远端 `main` 暂未合并该分支。
+- 固定提交 `c915b0f` 的源码快照已部署到服务器 `/data/gbw/echo_ds1214_adapt/source/echo-DS1214-c915b0f/`，归档和 SHA-256、服务器测试结果记在[版本记录](docs/版本记录/README.md)。这只是原型源码部署和 CPU 单测，不是模型运行时部署。
+
+服务器当前状态快照与源码预检结果分别记录在服务器目录 `/data/gbw/echo_ds1214_adapt/logs/2026-12-17-state-review.log` 和 `/data/gbw/echo_ds1214_adapt/logs/2026-12-17-source-deploy-and-preflight.log`。服务器没有 PyTorch/SGLang，尚未跑 ds1214 推理或 KV offload。
 
 详细调研见[架构与上游调研](docs/架构与上游调研.md)，地址规划原型范围见[适配原型与运行时缺口](docs/适配原型与运行时缺口.md)，版本固定与回滚见[开发、版本和测试流程](docs/开发版本与测试流程.md)。
 
