@@ -54,13 +54,14 @@ if os.getenv("GBW_PROBE_RUN"):
             buffers = []
             seen = set()
 
-            def record(name, pool, tensors):
+            def record(name, pool, tensors, size=None):
                 for i, tensor in enumerate(tensors):
                     storage = tensor.untyped_storage()
                     key = (str(tensor.device), storage.data_ptr())
                     if key not in seen:
                         seen.add(key)
-                        buffers.append(dict(group=name, layer_slot=i, size=int(pool.size),
+                        buffers.append(dict(group=name, layer_slot=i,
+                                            size=int(pool.size if size is None else size),
                                             page=int(pool.page_size), bytes=storage.nbytes(),
                                             **describe(tensor)))
 
@@ -70,6 +71,9 @@ if os.getenv("GBW_PROBE_RUN"):
                 record(f"index{ratio}", pool, pool.contiguous_page_row_buffers())
             if self.swa_kv_pool is not None:
                 record("window", self.swa_kv_pool, self.swa_kv_pool.kv_buffer)
+            for i, pool in enumerate(self.compress_state_pools):
+                if pool is not None:
+                    record(f"state_{i}", pool, [pool.kv_score_buffer.kv_score], pool._size)
             emit("pool", mode=mode, full=self.full_size, sources=self.sources_by_ratio,
                  buffers=buffers, total=sum(b["bytes"] for b in buffers))
         except Exception as exc:
