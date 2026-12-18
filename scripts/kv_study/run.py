@@ -10,13 +10,14 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.request
 
 HERE = Path(__file__).resolve().parent
 A = Path("/data/gbw/echo_ds1214_adapt")
 D = A.parent / "datasets/ruler/db43f92/ds1214-s42"
 TASK = "niah_multikey_2"
 sys.path[:0] = [str(A / "scripts/ruler"), str(A / "scripts/dg_probe")]
-from measure import measure, now, save
+from measure import HTTP, URL, measure, now, save
 from bench import wait
 
 SETTINGS = {"small": (139264, 4), "wide": (557056, 4), "trace": (139264, 1)}
@@ -59,7 +60,28 @@ export PYTHONPATH={custom} GBW_PROBE_RUN="$out" GBW_PROBE_MODE={mode}
     return subprocess.Popen(["bash", str(script)], cwd=A)
 
 
-def group(root, tag, length, count, mode):
+def extended(row, path):
+    # A separate, unscored generation probe on the same long background.
+    body = row["input"] + ("\nAfter answering, write a self-contained 500-word tutorial "
+                           "about indexing these records in Python, with a worked example, "
+                           "code, complexity analysis, and common mistakes.")
+    obj = dict(model="DeepSeek-V4.1-Flash-1214", temperature=0, top_p=1, max_tokens=192,
+               messages=[dict(role="user", content=body)], stream=False)
+    save(path / "request.json", obj)
+    req = urllib.request.Request(URL + "/v1/chat/completions", json.dumps(obj).encode(),
+                                 {"Content-Type": "application/json"})
+    start = time.perf_counter()
+    with HTTP.open(req, timeout=300) as resp:
+        data = json.load(resp)
+    save(path / "response.json", data)
+    result = dict(usage=data["usage"], single_number=None,
+                  finish_reason=data["choices"][0]["finish_reason"],
+                  total_s=time.perf_counter() - start)
+    save(path / "result.json", result)
+    return result
+
+
+def group(root, tag, length, count, mode, offset=0, long=False):
     src = D / str(length) / TASK / "validation.jsonl"
     data = src.read_bytes()
     rows = list(map(json.loads, data.splitlines()))
@@ -72,6 +94,7 @@ def group(root, tag, length, count, mode):
     start = log.stat().st_size
     if mode == "trace":
         (root / "active").write_text(tag)
+        mark = {f: f.stat().st_size for f in root.glob("steps-*.jsonl")}
     info = dict(tag=tag, length=length, concurrency=count, start=start, start_utc=now(),
                 dataset_sha256=hashlib.sha256(data).hexdigest())
     save(dest / "group.json", info)
@@ -80,10 +103,10 @@ def group(root, tag, length, count, mode):
         path = dest / str(row["index"])
         path.mkdir()
         barrier.wait()
-        return measure(row, path, log)
+        return extended(row, path) if long else measure(row, path, log)
 
     with ThreadPoolExecutor(max_workers=count) as pool:
-        results = list(pool.map(issue, rows[:count]))
+        results = list(pool.map(issue, rows[offset:offset+count]))
     if mode == "trace":
         (root / "active").unlink(missing_ok=True)
     save(dest / "end.json", dict(end=log.stat().st_size, end_utc=now()))
@@ -91,7 +114,7 @@ def group(root, tag, length, count, mode):
                         r["single_number"], round(r["total_s"], 3)) for r in results], flush=True)
     if mode == "trace":
         files = list(root.glob("steps-*.jsonl"))
-        if not files or not any(tag in f.read_text() for f in files):
+        if not any(f.stat().st_size > mark.get(f, 0) for f in files):
             raise RuntimeError("No intercepted decode steps for " + tag)
     if (root / "STOP").exists() or (root / "STOPPED").exists():
         raise RuntimeError("Service interrupted")
@@ -117,7 +140,10 @@ def main(mode):
         print(now(), "health OK", flush=True)
         if mode == "trace":
             for n in [4096, 32768, 65536, 131072]:
-                group(root, f"trace-{n}", n, 1, mode)
+                for i in range(4):
+                    group(root, f"trace-{n}-{i}", n, 1, mode, i)
+            for n in [32768, 131072]:
+                group(root, f"extended-{n}-0", n, 1, mode, long=True)
         else:
             group(root, "warmup", 4096, 1, mode)
             for n in [32768, 65536, 131072]:
