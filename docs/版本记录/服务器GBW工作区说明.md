@@ -8,6 +8,9 @@
 
 | 目录 | 用途 |
 |---|---|
+| `/data/gbw/echo_ds1214_adapt/scripts/kv_study/` | [v10](v10-容量与KV复用.md) 的 5e5561c 和 5e5c047 两套固定启动及观察脚本 |
+| `/data/gbw/echo_ds1214_adapt/results/kv_study/ruler/niah_multikey_2/` | 小池、大池和单路轨迹，按配置及 UTC 运行号分开 |
+| `/data/gbw/echo_ds1214_adapt/logs/kv_study/` | 每次控制器脚本、客户端日志和 archives 校验归档 |
 | `/data/gbw/envs/ds1214-sglang-a9f821e-baseline-20261217/` | 隔离的 Python/SGLang/PyTorch 运行环境 |
 | `/data/gbw/cache/deepseek-v4.1-flash-1214/` | Triton、CUDA、Torch、FlashInfer 等模型运行与编译缓存 |
 | `/data/gbw/datasets/gsm8k/` | GSM8K 数据集 |

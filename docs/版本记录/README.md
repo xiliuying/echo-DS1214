@@ -19,12 +19,15 @@
 | RULER 长输入基线 | [`bb192cc`](https://github.com/xiliuying/echo-DS1214/commit/bb192ccd5d1b4160122081ddcf18eab05e572170) | `test/ruler-long-context` | `baseline-ds1214-ruler-sm120-2026-12-17` | [v8 记录](v8-RULER长上下文基线.md)包括官方出题、限时启动、流式测量和结果核验 | 4K、16K、32K 各四题，首轮与同题复测各 12/12。已停服 |
 | SM120 调度表诊断和 RULER 128K | [`9a89476`](https://github.com/xiliuying/echo-DS1214/commit/9a89476375ae31e5408e293c7cba5d8b9ad4e959) | `test/sm120-deepgemm-ruler128k` | `baseline-ds1214-sm120-dg-ruler128k-2026-12-18` | [v9 记录](v9-DeepGEMM诊断与128K基线.md) 包括前置提交 3eb58a6 和 af5e210、单算子复现、开关与回退对照 | 原安装包和模型不变，实验范围仅无卸载 |
 | v9 补充阅读 | [`8f0e14e`](https://github.com/xiliuying/echo-DS1214/commit/8f0e14eb2d9737e93b96769b79534d0cea8501c5) | `test/sm120-deepgemm-ruler128k` | 未新增标签 | [ds1214 设计架构说明](../ds1214设计架构说明.md) 及两张图。根据 [f01bc36 的报告](https://github.com/xiliuying/echo-DS1214/commit/f01bc36572fabefe1ef5089d6124765c1cdc37d1) 和既有采样记录复核 128K 显存 | 仅文档，未连接服务器，未新增实验 |
+| 四路容量和 KV 访问轨迹 | [`7ac40c3`](https://github.com/xiliuying/echo-DS1214/commit/7ac40c34b15ae9b6e1b9a97475938a2dd39d2d7b) | `study/ds1214-kv-reuse` | `study-ds1214-kv-reuse-2026-12-18` | [v10 记录](v10-容量与KV复用.md) 记载容量、采样和离线回放三个提交 | 容量组 5e5561c，采样组 5e5c047，均已停止，未卸载 |
 
 服务器部署步骤另见[v6 服务器源码预检部署记录](v6-服务器源码预检部署.md)。
 
 以上链接固定到 commit，适合作为复现和审阅入口。本文件自身的提交会追加在上述最新阶段之后，不会改写这些历史记录。
 
 ## 当前 Git 状态
+
+最新研究分支为 [study/ds1214-kv-reuse](https://github.com/xiliuying/echo-DS1214/tree/study/ds1214-kv-reuse)，从 v9 归档提交 597b85d 分出。代码标签指向 7ac40c3，报告独立提交。以下记录保留此前快照。
 
 2026-12-18 从 310680f 分出 [test/sm120-deepgemm-ruler128k](https://github.com/xiliuying/echo-DS1214/tree/test/sm120-deepgemm-ruler128k)。代码检查点为 9a89476，实验报告随后提交。下文为 12 月 17 日及之前的快照。
 
