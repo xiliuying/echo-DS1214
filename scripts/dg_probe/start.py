@@ -8,7 +8,7 @@ from pathlib import Path
 A = Path("/data/gbw/echo_ds1214_adapt")
 task = "baseline/ruler/niah_multikey_2"
 parser = argparse.ArgumentParser()
-parser.add_argument("mode", choices=["default", "flag", "torch", "clean"])
+parser.add_argument("mode", choices=["default", "flag", "torch", "clean", "memory"])
 parser.add_argument("context", choices=[8192, 139264], type=int)
 args = parser.parse_args()
 stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -32,7 +32,7 @@ last = script.index("mkdir -p", first)
 script = script[:first] + f"out={target}\nexport GBW_PROBE_RUN=$out GBW_PROBE_MODE={args.mode}\n" + script[last:]
 if args.context == 8192:
     script = script.replace(" --chunked-prefill-size 4096 --decode-log-interval 1", "")
-if args.mode in ("flag", "clean"):
+if args.mode in ("flag", "clean", "memory"):
     script = script.replace("s/--context-length 8192/--context-length",
                             "s/--context-length 8192/--enable-deepseek-v4-fp4-indexer --context-length")
 script = script.replace('echo "$$" >', 'sha256sum scripts/dg_probe/*.py scripts/ruler/*.py scripts/ruler/serve.sh > "$out/inputs.sha256"\necho "$$" >')

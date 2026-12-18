@@ -50,6 +50,9 @@ if os.getenv("GBW_PROBE_RUN"):
 
     def pool_probe(self, *args, **kw):
         init_pool(self, *args, **kw)
+        if mode == "memory":
+            import allocator_probe
+            allocator_probe.enable(out)
         try:
             buffers = []
             seen = set()
