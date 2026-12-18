@@ -18,6 +18,7 @@
 | ds1214 Blackwell 无卸载短测基线 | [`9c6f87b`](https://github.com/xiliuying/echo-DS1214/commit/9c6f87b851ab5a8d560d86de8546f255d8fe6d2c) | `feat/v41-cache-address-plan` | `baseline-ds1214-sm120-fallback-2026-12-17` | 安装锁、Python 头文件路径、小型 Triton smoke、SM120 PyTorch/Triton indexer 回退、GSM8K 10 题结果。详见 [v7 阶段记录](v7-ds1214-sm120无卸载基线.md) | 对应服务脚本与回退 hook 已部署到 `/data/gbw/echo_ds1214_adapt/`。短测 10/10，当前服务已停止。原生 DeepGEMM 路径仍触发 `t.is_cuda()` |
 | RULER 长输入基线 | [`bb192cc`](https://github.com/xiliuying/echo-DS1214/commit/bb192ccd5d1b4160122081ddcf18eab05e572170) | `test/ruler-long-context` | `baseline-ds1214-ruler-sm120-2026-12-17` | [v8 记录](v8-RULER长上下文基线.md)包括官方出题、限时启动、流式测量和结果核验 | 4K、16K、32K 各四题，首轮与同题复测各 12/12。已停服 |
 | SM120 调度表诊断和 RULER 128K | [`9a89476`](https://github.com/xiliuying/echo-DS1214/commit/9a89476375ae31e5408e293c7cba5d8b9ad4e959) | `test/sm120-deepgemm-ruler128k` | `baseline-ds1214-sm120-dg-ruler128k-2026-12-18` | [v9 记录](v9-DeepGEMM诊断与128K基线.md) 包括前置提交 3eb58a6 和 af5e210、单算子复现、开关与回退对照 | 原安装包和模型不变，实验范围仅无卸载 |
+| v9 补充阅读 | [`8f0e14e`](https://github.com/xiliuying/echo-DS1214/commit/8f0e14eb2d9737e93b96769b79534d0cea8501c5) | `test/sm120-deepgemm-ruler128k` | 未新增标签 | [ds1214 设计架构说明](../ds1214设计架构说明.md) 及两张图。根据 [f01bc36 的报告](https://github.com/xiliuying/echo-DS1214/commit/f01bc36572fabefe1ef5089d6124765c1cdc37d1) 和既有采样记录复核 128K 显存 | 仅文档，未连接服务器，未新增实验 |
 
 服务器部署步骤另见[v6 服务器源码预检部署记录](v6-服务器源码预检部署.md)。
 
