@@ -11,7 +11,7 @@
 | `/data/gbw/envs/ds1214-sglang-a9f821e-baseline-20261217/` | 隔离的 Python/SGLang/PyTorch 运行环境 |
 | `/data/gbw/cache/deepseek-v4.1-flash-1214/` | Triton、CUDA、Torch、FlashInfer 等模型运行与编译缓存 |
 | `/data/gbw/datasets/gsm8k/` | GSM8K 数据集 |
-| `/data/gbw/datasets/ruler/db43f92/` | 固定版本 RULER 源码、出题依赖及 ds1214-s42 三档原题 |
+| `/data/gbw/datasets/ruler/db43f92/` | 固定版本 RULER 源码、出题依赖及 ds1214-s42 五档原题 |
 | `/data/gbw/echo_ds1214_adapt/scripts/ruler/` | 出题、限时启动、流式测量和原始数据核验 |
 | `/data/gbw/echo_ds1214_adapt/logs/baseline/ruler/niah_multikey_2/` | 数据生成与启动记录 |
 | `/data/gbw/echo_ds1214_adapt/results/baseline/ruler/niah_multikey_2/ctx40960-tp8-sm120-torch/` | 每次运行的服务日志、GPU 采样和逐题请求与回复 |
@@ -24,7 +24,14 @@
 | `/data/gbw/echo_ds1214_adapt/results/baseline/` | 原始模型基线结果 |
 | `/data/gbw/echo_ds1214_adapt/artifacts/` | 固定源码归档和启动配置历史副本 |
 
-## 长输入与短输入实验
+## 12 月 18 日新增目录
+
+- `/data/gbw/echo_ds1214_adapt/scripts/dg_probe/` 存放独立诊断和实验脚本。
+- `/data/gbw/echo_ds1214_adapt/logs/baseline/sm120-20261218/` 保存各次控制脚本、执行记录、原始出题及小算子日志、诊断阶段源码和归档。
+- `/data/gbw/echo_ds1214_adapt/results/baseline/ruler/niah_multikey_2/` 下用 ctx8192 和 ctx139264 开头的不同配置目录，按 UTC 时间编号区分。详见 [v9](v9-DeepGEMM诊断与128K基线.md)。
+- `/data/gbw/datasets/ruler/db43f92/ds1214-s42/` 在原三档基础上追加 65536 和 131072，原文件保留。
+
+## 12 月 17 日长输入与短输入实验
 
 长输入的配置、版本和复现步骤见 [v8 RULER](v8-RULER长上下文基线.md)。下面保留 v7 短输入实验的状态。
 
